@@ -1,0 +1,1 @@
+{"description":"Experiment brief builder with hypothesis, guardrails, power and sample size, duration, segments, risks, and decision rules.","engines":{"node":">=22"},"license":"MIT","name":"experimentbrief","scripts":{"demo":"node src/cli.ts demo","eval":"node src/cli.ts eval","test":"node --test"},"type":"module","version":"0.1.0"}
