@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>experimentbrief live demo</title>
+<style>
+:root{--ink:#141c2e;--muted:#5a6a86;--card:#ffffff;--line:#e3e9f4;--indigo:#4f46e5;--teal:#0d9488;--amber:#d97706;--rose:#e11d48}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#f4f7fc;line-height:1.55}
+.hero{background:linear-gradient(125deg,#1e1b4b,#4338ca 45%,#0f766e);color:#fff;padding:3rem 1.25rem 4.5rem;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(50px);opacity:.5}
+.hero::before{width:340px;height:340px;background:#f59e0b;right:-80px;top:-120px}
+.hero::after{width:280px;height:280px;background:#2dd4bf;left:-60px;bottom:-140px}
+.hero-in{max-width:1040px;margin:0 auto;position:relative;z-index:1}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:700;opacity:.85}
+h1{font-size:clamp(2rem,5vw,3.2rem);margin:.4rem 0 .6rem;line-height:1.08}
+.hero p{max-width:640px;font-size:1.08rem;opacity:.94;margin:0}
+main{max-width:1040px;margin:-2.6rem auto 3rem;padding:0 1.25rem;position:relative;z-index:2}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-bottom:1.25rem}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem;box-shadow:0 10px 28px rgba(20,28,46,.08)}
+.stat b{font-size:1.55rem;display:block;line-height:1.15}
+.stat span{color:var(--muted);font-size:.86rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.4rem;box-shadow:0 10px 28px rgba(20,28,46,.07);margin-bottom:1.25rem}
+h2{margin:.1rem 0 .9rem;font-size:1.25rem}
+.presets{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem}
+button{font:inherit;cursor:pointer;border-radius:999px;border:1.5px solid var(--indigo);background:#fff;color:var(--indigo);padding:.5rem 1rem;font-weight:600}
+button[aria-pressed="true"]{background:var(--indigo);color:#fff}
+button:hover{transform:translateY(-1px)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.verdict{display:inline-block;padding:.25rem .8rem;border-radius:999px;font-weight:700;font-size:.88rem}
+.ready{background:#ccfbf1;color:#115e59}.notready{background:#ffe4e6;color:#881337}
+.hypo{font-size:1.05rem;background:#eef2ff;border-left:5px solid var(--indigo);border-radius:10px;padding:1rem 1.1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.mini{border:1px solid var(--line);border-radius:14px;padding:1rem}
+.mini h3{margin:.1rem 0 .5rem;font-size:1rem}
+.mini p,.mini li{color:var(--muted);font-size:.93rem}
+.mini ul{margin:.3rem 0;padding-left:1.15rem}
+.bar{height:10px;background:#e8edf7;border-radius:999px;overflow:hidden;margin:.45rem 0}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--teal),#2dd4bf);transition:width .7s ease}
+.bar.warn i{background:linear-gradient(90deg,var(--amber),#fbbf24)}
+.bar.bad i{background:linear-gradient(90deg,var(--rose),#fb7185)}
+.pill{font-size:.75rem;font-weight:700;padding:.12rem .55rem;border-radius:999px;background:#eef2ff;color:var(--indigo)}
+.pill.high{background:#ffe4e6;color:#881337}.pill.medium{background:#fef3c7;color:#92400e}.pill.low{background:#e0f2fe;color:#075985}
+.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.1rem}
+label{font-weight:600;font-size:.92rem;display:block}
+label output{color:var(--indigo);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--indigo)}
+svg{width:100%;height:auto;display:block}
+.legend{color:var(--muted);font-size:.88rem}
+footer{max-width:1040px;margin:0 auto 2.5rem;padding:0 1.25rem;color:var(--muted)}
+footer a{color:var(--indigo);font-weight:600}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div class="eyebrow">Experiment design</div>
+    <h1>experimentbrief</h1>
+    <p>Turn a rough test idea into a brief a reviewer can sign. Hypothesis, guardrails checked for detectability, power and sample size, duration in whole weeks, segment readability, named risks, and decision rules written before launch.</p>
+  </div>
+</header>
+<main>
+  <section class="stats" aria-label="Brief summary">
+    <div class="stat"><b id="stScore">100</b><span>readiness of 100</span></div>
+    <div class="stat"><b id="stTotal">34,150</b><span>total sample</span></div>
+    <div class="stat"><b id="stDays">7 days</b><span>recommended run</span></div>
+    <div class="stat"><b id="stGuard">2 of 2</b><span>guardrails powered</span></div>
+  </section>
+
+  <section class="card">
+    <h2>Preset briefs</h2>
+    <div class="presets" role="group" aria-label="Choose a preset brief">
+      <button type="button" data-preset="0" aria-pressed="true">One page checkout</button>
+      <button type="button" data-preset="1" aria-pressed="false">Search latency budget</button>
+      <button type="button" data-preset="2" aria-pressed="false">Annual plan pricing</button>
+    </div>
+    <p><span class="verdict ready" id="verdict">ready</span></p>
+    <p class="hypo" id="hypo"></p>
+    <div class="grid">
+      <div class="mini"><h3>Primary metric</h3><p id="primary"></p><div class="bar"><i id="primaryBar"></i></div><p id="primaryNote"></p></div>
+      <div class="mini"><h3>Guardrails</h3><div id="guardrails"></div></div>
+      <div class="mini"><h3>Segments</h3><div id="segments"></div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Risks and decision rules</h2>
+    <div class="grid">
+      <div class="mini"><h3>Risk register</h3><ul id="risks"></ul></div>
+      <div class="mini"><h3>Decision rules</h3><ul id="rules"></ul></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Size it yourself</h2>
+    <p class="legend">Proportion metric, two sided alpha 0.05, power 0.8, equal arms. Drag to see sample size, duration, and the power curve move together.</p>
+    <div class="sliders">
+      <div><label for="base">Baseline rate <output id="baseOut">42%</output></label>
+      <input id="base" type="range" min="1" max="80" step="1" value="42"></div>
+      <div><label for="mde">Minimum detectable effect <output id="mdeOut">1.5 pts</output></label>
+      <input id="mde" type="range" min="0.2" max="5" step="0.1" value="1.5"></div>
+      <div><label for="daily">Enrolled per day <output id="dailyOut">9,000</output></label>
+      <input id="daily" type="range" min="200" max="50000" step="200" value="9000"></div>
+    </div>
+    <p id="sizeOut" aria-live="polite"></p>
+    <svg id="curve" viewBox="0 0 640 260" role="img" aria-label="Power curve against effect size"></svg>
+    <p class="legend">Curve: power at the planned sample as the true effect grows. Dashed lines mark the MDE and 80 percent power.</p>
+  </section>
+</main>
+<footer>
+  <p>Built with TypeScript, no dependencies. Source and full brief reports:
+  <a href="https://github.com/mekala27-45/experimentbrief">github.com/mekala27-45/experimentbrief</a></p>
+</footer>
+<script>
+"use strict";
+const presets = [
+  {
+    score: 100, verdict: "ready", total: "34,150", days: "7 days", guard: "2 of 2",
+    hypo: "For signed in shoppers who start checkout, collapsing checkout into one page with inline validation will raise checkout completion rate from 0.42 to at least 0.435, because fewer page transitions remove the drop off between shipping and payment.",
+    primary: "Checkout completion rate: baseline 42%, target 43.5%, MDE 1.5 points (3.6% relative). 17,075 per arm.",
+    primaryBar: 72, primaryNote: "Raw duration 4 days at 9,000 enrolled per day, rounded to one whole week. Achieved power 96.8%.",
+    guardrails: [["Payment error rate", "tolerance 0.005, detectable 0.0046", 92, ""], ["Average order value", "tolerance $2.50, detectable $1.64", 66, ""]],
+    segments: [["Mobile 62%", "segment MDE 1.5x primary, readable"], ["Desktop 38%", "segment MDE 1.9x primary, directional"], ["New shoppers 18%", "segment MDE 2.7x primary, directional"]],
+    risks: [["low", "Shorter than one weekly cycle, so the run rounds up to 7 days."], ["low", "Assignment integrity: watch the enrolled split daily."]],
+    rules: ["Ship on a significant primary win with the interval excluding effects under half the MDE.", "A guardrail breach blocks shipping even on a primary win.", "Read once at 7 days. No early stopping for significance."]
+  },
+  {
+    score: 94, verdict: "ready", total: "105,666", days: "7 days", guard: "1 of 1",
+    hypo: "For searchers on the results page, capping ranking features to the latency budget will raise search result click rate from 0.31 to at least 0.318, because faster results reduce abandonment before the first click.",
+    primary: "Search result click rate: baseline 31%, target 31.8%, MDE 0.8 points (2.6% relative). 52,833 per arm.",
+    primaryBar: 58, primaryNote: "Raw duration 6 days at 19,000 enrolled per day, rounded to one whole week.",
+    guardrails: [["p95 result latency", "tolerance 40 ms, detectable about 5 ms", 14, ""]],
+    segments: [["Mobile 55%", "readable after multiplicity correction"]],
+    risks: [["medium", "2 interim peeks push false positives toward 14.3% without a spending boundary."], ["low", "Assignment integrity: watch the enrolled split daily."]],
+    rules: ["Interim reads only under the pre-registered alpha spending boundary.", "Latency guardrail breach blocks shipping.", "Final read at 7 days with 105,666 enrolled users."]
+  },
+  {
+    score: 35, verdict: "not ready", total: "39,850", days: "49 days", guard: "0 of 0",
+    hypo: "For trial accounts viewing pricing, leading with the annual plan and monthly equivalent price will raise paid conversion rate from 0.045 to at least 0.051. No mechanism stated.",
+    primary: "Paid conversion rate: baseline 4.5%, target 5.1%, MDE 0.6 points (13.3% relative). 19,925 per arm.",
+    primaryBar: 30, primaryNote: "Needs 45 days at 900 accounts per day, but the cap is 21 days. Inside the cap, power is only 48.8%.",
+    guardrails: [["None set", "nothing bounds the harm side", 100, "bad"]],
+    segments: [["Teams over 50 seats 7%", "segment MDE 4.1x primary, too small to read"]],
+    risks: [["high", "No guardrail metrics."], ["high", "Planned size does not fit the 21 day cap."], ["high", "Account randomization sized as independent units, no design effect."], ["medium", "No mechanism stated."], ["medium", "Segment too small to read."]],
+    rules: ["No ship rule exists until guardrails and duration are fixed.", "Reconcile sample size with the cap before launch.", "Add cluster size and intracluster correlation."]
+  }
+];
+const $ = (id) => document.getElementById(id);
+function render(i) {
+  const p = presets[i];
+  document.querySelectorAll("[data-preset]").forEach((b) =>
+    b.setAttribute("aria-pressed", String(Number(b.dataset.preset) === i)));
+  $("stScore").textContent = p.score;
+  $("stTotal").textContent = p.total;
+  $("stDays").textContent = p.days;
+  $("stGuard").textContent = p.guard;
+  const v = $("verdict");
+  v.textContent = p.verdict;
+  v.className = "verdict " + (p.verdict === "ready" ? "ready" : "notready");
+  $("hypo").textContent = p.hypo;
+  $("primary").textContent = p.primary;
+  $("primaryBar").style.width = p.primaryBar + "%";
+  $("primaryNote").textContent = p.primaryNote;
+  $("guardrails").innerHTML = p.guardrails.map(([n, d, w, cls]) =>
+    `<p><strong>${n}</strong><br>${d}</p><div class="bar ${cls}"><i style="width:${w}%"></i></div>`).join("");
+  $("segments").innerHTML = p.segments.map(([n, d]) => `<p><strong>${n}</strong><br>${d}</p>`).join("");
+  $("risks").innerHTML = p.risks.map(([lvl, t]) => `<li><span class="pill ${lvl}">${lvl}</span> ${t}</li>`).join("");
+  $("rules").innerHTML = p.rules.map((r) => `<li>${r}</li>`).join("");
+}
+document.querySelectorAll("[data-preset]").forEach((b) =>
+  b.addEventListener("click", () => render(Number(b.dataset.preset))));
+render(0);
+
+// Power sizing playground, same formulas as the library.
+function cdf(x) {
+  const s = x < 0 ? -1 : 1, ax = Math.abs(x) / Math.SQRT2;
+  const t = 1 / (1 + 0.3275911 * ax);
+  const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-ax * ax);
+  return 0.5 * (1 + s * y);
+}
+const ZA = 1.959964, ZB = 0.841621;
+function perArm(p1, delta) {
+  const p2 = p1 + delta, pbar = (p1 + p2) / 2;
+  const a = ZA * Math.sqrt(2 * pbar * (1 - pbar));
+  const b = ZB * Math.sqrt(p1 * (1 - p1) + p2 * (1 - p2));
+  return Math.ceil(((a + b) ** 2) / (delta * delta));
+}
+function powerAt(p1, delta, n) {
+  const p2 = p1 + delta, pbar = (p1 + p2) / 2;
+  const seNull = Math.sqrt(pbar * (1 - pbar) * 2 / n);
+  const seAlt = Math.sqrt((p1 * (1 - p1) + p2 * (1 - p2)) / n);
+  return cdf((delta - ZA * seNull) / seAlt);
+}
+function draw() {
+  const base = Number($("base").value) / 100;
+  const mde = Number($("mde").value) / 100;
+  const daily = Number($("daily").value);
+  $("baseOut").textContent = $("base").value + "%";
+  $("mdeOut").textContent = Number($("mde").value).toFixed(1) + " pts";
+  $("dailyOut").textContent = daily.toLocaleString("en-US");
+  const n = perArm(base, mde);
+  const total = n * 2;
+  const rawDays = Math.ceil(total / daily);
+  const weeks = Math.max(1, Math.ceil(rawDays / 7));
+  $("sizeOut").innerHTML = `<strong>${n.toLocaleString("en-US")} per arm</strong>, ${total.toLocaleString("en-US")} total, ` +
+    `${rawDays} days raw, <strong>${weeks * 7} days recommended</strong> (${weeks} whole week${weeks === 1 ? "" : "s"}).`;
+  const W = 640, H = 260, L = 46, R = 14, T = 14, B = 34;
+  const maxDelta = mde * 2.2;
+  const x = (d) => L + (d / maxDelta) * (W - L - R);
+  const y = (p) => T + (1 - p) * (H - T - B);
+  let path = "";
+  for (let i = 0; i <= 60; i++) {
+    const d = (maxDelta * i) / 60;
+    path += (i === 0 ? "M" : "L") + x(d).toFixed(1) + " " + y(Math.max(0, powerAt(base, d, n))).toFixed(1) + " ";
+  }
+  $("curve").innerHTML =
+    `<line x1="${L}" y1="${y(0.8)}" x2="${W - R}" y2="${y(0.8)}" stroke="#d97706" stroke-dasharray="5 5"/>` +
+    `<line x1="${x(mde)}" y1="${T}" x2="${x(mde)}" y2="${H - B}" stroke="#0d9488" stroke-dasharray="5 5"/>` +
+    `<path d="${path}" fill="none" stroke="#4f46e5" stroke-width="3" stroke-linecap="round"/>` +
+    `<circle cx="${x(mde)}" cy="${y(0.8)}" r="5" fill="#0d9488"/>` +
+    `<text x="${L - 6}" y="${y(0.8) + 4}" text-anchor="end" font-size="12" fill="#5a6a86">80%</text>` +
+    `<text x="${x(mde)}" y="${H - 12}" text-anchor="middle" font-size="12" fill="#5a6a86">MDE</text>` +
+    `<text x="${W - R}" y="${H - 12}" text-anchor="end" font-size="12" fill="#5a6a86">true effect</text>`;
+}
+["base", "mde", "daily"].forEach((id) => $(id).addEventListener("input", draw));
+draw();
+</script>
+</body>
+</html>
